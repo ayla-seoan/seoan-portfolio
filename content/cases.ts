@@ -260,7 +260,7 @@ export const CASES: Case[] = [
         after: "96.2%",
         note: "팬 33명 × 과업 4개 = 132건 중 127건을 도움 없이 해냈습니다. 못 한 2건은 '캘린더에서 찾기'와 '공식 공지 열기'.",
         source: "구글 시트 '2차 응답' 탭 33명 → docs/user-test/사용자테스트_2차.md",
-        tone: "up",
+        tone: "plain",
       },
       {
         label: "이번 주말 서울 팝업 찾기 (자기 보고)",
