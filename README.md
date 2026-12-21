@@ -32,13 +32,13 @@
 | 케이스 글 | Claude Code + ANI:WHERE 레포 문서 | `prompts/02_케이스.md` | 넣을 숫자 · 뺄 숫자, '아직 측정하지 못한 것' |
 | 화면 점검 | Claude Code + Playwright 스크린샷 | `prompts/03_화면점검.md` · `qa/shots.py` | 고칠 곳 5가지와 순서 |
 | 역량 매트릭스 · 최종 기획 | Claude Code + 채용 공고 5개 | `prompts/04_매트릭스.md` | ⭕ / △ / ❌ 판정, ❌ → 최종 프로젝트 |
-| 배포 | GitHub Actions → GitHub Pages | `.github/workflows/pages.yml` | 공개 저장소, 키 · 개인정보 없음 확인 |
+| 배포 | Claude Code + GitHub Pages | `deploy.sh` | 공개 저장소, 키 · 개인정보 없음 확인 |
 
 AI가 틀린 것과 숫자를 대조해 뺀 것은 사이트의 **'이 사이트를 만든 방법'**(`/process/`)과 위임 로그에 있습니다.
 
 ## 만든 방법
 
-- **Next.js**(App Router) → 정적 내보내기(= 서버 없이 HTML 파일만으로 열리게) → **GitHub Pages** 배포(= 인터넷 주소로 누구나 열 수 있게 올림). main 에 올리면 GitHub Actions 가 자동으로 다시 배포합니다.
+- **Next.js**(App Router) → 정적 내보내기(= 서버 없이 HTML 파일만으로 열리게) → **GitHub Pages** 배포(= 인터넷 주소로 누구나 열 수 있게 올림). `npm run deploy`(`deploy.sh`)가 주소 앞부분을 붙여 다시 만들고 gh-pages 브랜치에 올립니다.
 - 같은 코드가 **Vercel**에서도 돕니다. GitHub Pages 는 주소 뒤에 저장소 이름이 붙어서 `NEXT_PUBLIC_BASE_PATH=/seoan-portfolio` 로 맞추고, Vercel 에서는 비워 둡니다.
 - 글꼴은 Pretendard(무료) 하나, 색은 3개(`DESIGN.md`).
 

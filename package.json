@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out"
+    "start": "npx serve out",
+    "deploy": "bash deploy.sh"
   },
   "dependencies": {
     "next": "15.5.4",

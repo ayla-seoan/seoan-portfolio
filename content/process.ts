@@ -5,7 +5,7 @@ export const AI_MAP: [string, string, string, string][] = [
   ["케이스 글 2개", "Claude Code + ANI:WHERE 레포 문서", "prompts/02_케이스.md", "넣을 숫자와 뺄 숫자, '아직 측정하지 못한 것' 칸"],
   ["넓은 화면 · 휴대폰 점검", "Claude Code + Playwright 스크린샷", "prompts/03_화면점검.md", "1440px · 390px에서 어색한 곳과 고칠 순서"],
   ["역량 매트릭스 · 최종 기획", "Claude Code + 채용 공고 5개", "prompts/04_매트릭스.md", "⭕ / △ / ❌ 판정, ❌ 칸을 최종 프로젝트로"],
-  ["배포", "GitHub Actions → GitHub Pages", ".github/workflows/pages.yml", "공개 저장소, 키 · 토큰 없음 확인"],
+  ["배포", "GitHub Pages (gh-pages 브랜치)", "deploy.sh", "공개 저장소, 키 · 토큰 없음 확인"],
 ];
 
 export type Fix = { what: string; found: string; fix: string };
