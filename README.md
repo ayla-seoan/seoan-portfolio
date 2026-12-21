@@ -1,0 +1,59 @@
+# 김서안 · PM 포트폴리오
+
+**흩어진 문제를 정책과 지표로 정리하는 PM.** 8년 9개월 동안 카셰어링 · 렌탈 · 글로벌 iGaming 서비스를 기획부터 운영까지 맡았고, 지금은 AI로 직접 서비스를 만들고 숫자로 확인합니다.
+
+| | 주소 |
+| --- | --- |
+| 사이트 | https://ayla-seoan.github.io/seoan-portfolio/ |
+| 케이스 1 | ANI:WHERE 1차 — 누구나 등록하는 애니 팝업 지도 (`/cases/aniwhere-1/`) |
+| 케이스 2 | ANI:WHERE 2차 — 가도 되는지 1분 안에 판단하게 (`/cases/aniwhere-2/`) |
+| 케이스 3 | 최종 프로젝트 — 준비 중 (4차) |
+
+## 무엇이 들어 있나
+
+| 파일 | 내용 |
+| --- | --- |
+| `brand.md` | 한 줄 소개 2안 → 고른 것, 나를 설명하는 단어 3개, 대표 역량 3개, 말투 |
+| `DESIGN.md` | 색 3개 · 글꼴 · 글자 크기 · 여백 · 하지 말 것 |
+| `CLAUDE.md` | AI가 이 저장소에서 매번 읽는 규칙 |
+| `docs/역량매트릭스_김서안.md` | 타겟 공고 5개 → 역량 5개 × 증거, ⭕ / △ / ❌ |
+| `docs/최종기획_김서안.md` | ❌ 칸을 채우는 최종 프로젝트 기획 1장 |
+| `docs/위임로그/김서안.md` | AI에게 맡긴 일 6칸 기록 (목표 · 프롬프트 · 결과 · 검증 · 수정 · 배운 점) |
+| `prompts/` | 사이트를 만들 때 쓴 프롬프트 |
+| `content/cases.ts` | 케이스 글 (숫자마다 원자료 위치) |
+| `qa/shots.py` | 넓은 화면 · 휴대폰 스크린샷 + 가로 넘침 · 깨진 그림 · 콘솔 오류 점검 |
+
+## AI 사용 지도
+
+| 부분 | 만든 도구 | 쓴 프롬프트 · 스킬 | 사람이 결정한 것 |
+| --- | --- | --- | --- |
+| 첫 화면 | Claude Code | `prompts/01_첫화면.md` | 한 줄 소개, 강점 3개와 근거 숫자, 연락처 범위 |
+| 디자인 규칙 | Claude Code | `DESIGN.md` | 색 3개, Pretendard, 나빠진 숫자도 같은 무게로 |
+| 케이스 글 | Claude Code + ANI:WHERE 레포 문서 | `prompts/02_케이스.md` | 넣을 숫자 · 뺄 숫자, '아직 측정하지 못한 것' |
+| 화면 점검 | Claude Code + Playwright 스크린샷 | `prompts/03_화면점검.md` · `qa/shots.py` | 고칠 곳 5가지와 순서 |
+| 역량 매트릭스 · 최종 기획 | Claude Code + 채용 공고 5개 | `prompts/04_매트릭스.md` | ⭕ / △ / ❌ 판정, ❌ → 최종 프로젝트 |
+| 배포 | GitHub Actions → GitHub Pages | `.github/workflows/pages.yml` | 공개 저장소, 키 · 개인정보 없음 확인 |
+
+AI가 틀린 것과 숫자를 대조해 뺀 것은 사이트의 **'이 사이트를 만든 방법'**(`/process/`)과 위임 로그에 있습니다.
+
+## 만든 방법
+
+- **Next.js**(App Router) → 정적 내보내기(= 서버 없이 HTML 파일만으로 열리게) → **GitHub Pages** 배포(= 인터넷 주소로 누구나 열 수 있게 올림). main 에 올리면 GitHub Actions 가 자동으로 다시 배포합니다.
+- 같은 코드가 **Vercel**에서도 돕니다. GitHub Pages 는 주소 뒤에 저장소 이름이 붙어서 `NEXT_PUBLIC_BASE_PATH=/seoan-portfolio` 로 맞추고, Vercel 에서는 비워 둡니다.
+- 글꼴은 Pretendard(무료) 하나, 색은 3개(`DESIGN.md`).
+
+## 내 컴퓨터에서 실행하기
+
+```bash
+npm install
+npm run dev                 # http://localhost:3000
+npx next build              # out/ 폴더에 정적 사이트
+pip install playwright && python -m playwright install chromium
+python qa/shots.py          # 1440px · 390px 스크린샷 + 점검 (qa/shots/)
+```
+
+## 안전
+
+- 키 · 토큰 없음 (정적 사이트라 서버 비밀값을 쓰지 않음).
+- 연락처는 이메일 · GitHub · 노션 포트폴리오만. 전화번호 · 주소 · 생년월일 · 다른 사람 실명 없음.
+- ANI:WHERE 화면 그림은 본인 서비스의 화면입니다.
