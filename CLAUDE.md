@@ -3,7 +3,7 @@
 AI(Claude Code)가 이 저장소에서 일할 때 매번 읽는 규칙.
 
 ## 무엇인가
-- PM 김서안의 포트폴리오. Next.js(App Router) 정적 내보내기 → GitHub Pages (Vercel 에서도 그대로 돈다).
+- PO 김서안의 포트폴리오. Next.js(App Router) 정적 내보내기 → GitHub Pages (Vercel 에서도 그대로 돈다).
 - 첫 화면(`app/page.tsx`) · 케이스 상세(`app/cases/[slug]` + 글은 `content/cases.ts`) · 만든 방법(`app/process` + `content/process.ts`) · 404.
 
 ## 꼭 지킬 것

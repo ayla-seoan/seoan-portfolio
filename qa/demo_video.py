@@ -1,28 +1,75 @@
-"""시연 영상(약 1분 40초)을 자동으로 찍는다: 넓은 화면 흐름 + 휴대폰 흐름, 화면 아래 자막.
+"""목소리 해설이 들어간 시연 영상을 만든다 (넓은 화면 → 휴대폰, 화면 아래 자막).
 
+순서: 장면마다 대본을 음성으로 만든다(edge-tts, 여자 목소리 ko-KR-SunHiNeural)
+      → 음성 길이에 맞춰 화면을 녹화한다(Playwright) → 음성을 장면 시작 시각에 맞춰 붙인다(ffmpeg).
 쓰는 법: python qa/demo_video.py <출력 mp4 경로> [사이트 주소]
-필요: playwright, imageio-ffmpeg (mp4 로 바꿀 때)
+필요: playwright, edge-tts, imageio-ffmpeg
 """
+import asyncio
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
+import edge_tts
 import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
 OUT = Path(sys.argv[1])
 BASE = (sys.argv[2] if len(sys.argv) > 2 else "https://ayla-seoan.github.io/seoan-portfolio").rstrip("/")
+VOICE, RATE, PITCH = "ko-KR-SunHiNeural", "-4%", "-2Hz"
+FF = imageio_ffmpeg.get_ffmpeg_exe()
+
+# (말할 것 — 말하듯 쓴 대본, 화면 자막 — 짧게, 화면 동작)
+DESKTOP = [
+    ("안녕하세요, 김서안입니다. 흩어진 문제를 정책과 지표로 정리하는 PO예요.",
+     "김서안 · 흩어진 문제를 정책과 지표로 정리하는 PO", ("start", None)),
+    ("첫 화면에는 제가 잘하는 세 가지를, 근거가 되는 숫자 하나씩과 같이 올려 뒀어요.",
+     "강점 3개 — 강점마다 근거 숫자 하나씩", ("y", 430)),
+    ("프로젝트는 세 칸이에요. 1차와 2차는 애니 팝업 지도, 애니웨어고요. 마지막 칸은 4차에 채울 자리라 비워 뒀어요.",
+     "프로젝트 3칸 — 1차 · 2차 ANI:WHERE, 최종은 4차에", ("sel", "#projects")),
+    ("2차 케이스를 열어 볼게요. 팝업에 가기 전에, 가도 되는지를 1분 안에 판단하게 만드는 게 목표였어요.",
+     "케이스 2 — 가도 되는지 1분 안에 판단하게", ("click", "a[href*='aniwhere-2']")),
+    ("케이스는 전부 같은 순서로 썼어요. 문제, 제 판단, 과정, 결과, 배운 점, 그리고 링크요.",
+     "문제 → 판단 → 과정 → 결과 → 배운 점 → 링크", ("y", 560)),
+    ("할 일이 아홉 개나 있었는데요, 북극성 지표 하나를 먼저 정하고, 그 기준으로 순서를 매겼어요.",
+     "북극성 지표 하나로 할 일 9개의 순서를 정함", ("sel", "#decision")),
+    ("코드는 AI가 짜고, 무엇을 남기고 뺄지는 제가 정했어요. 이 둘을 나눠서 적어 뒀고요.",
+     "AI가 한 것 / 내가 결정한 것", ("sel", "#process")),
+    ("결과예요. 정보 완결률은 칠십 퍼센트에서 팔십오 점 사 퍼센트로 올랐고요, 팬 서른세 명 테스트에서는 과업의 구십육 퍼센트를 도움 없이 해냈어요.",
+     "완결률 70.0% → 85.4% · 팬 33명 과업 성공 96.2%", ("sel", "#result")),
+    ("다만 걸린 시간은 참가자가 직접 고른 값이라서, 그 한계랑 나빠진 숫자도 숨기지 않고 같이 적었어요.",
+     "자기 보고라는 한계 · 나빠진 숫자도 그대로", ("down", 520)),
+    ("맨 아래에는 깃허브, 서비스 주소, 시연 영상 링크가 있어요.",
+     "링크 — GitHub · 서비스 주소 · 시연 영상", ("sel", "#links")),
+    ("경력은 팔 년 구 개월이에요. 모빌리티, 렌탈, 글로벌 서비스를 기획부터 운영까지 맡아 왔어요.",
+     "경력 8년 9개월 — Evolution · Coway · GreenCar", ("goto", "/#career")),
+    ("연락은 이메일이나 깃허브로 주시면 돼요.",
+     "연락 — 이메일 · GitHub", ("sel", "#contact")),
+    ("그리고 이 사이트를 어떻게 만들었는지도 따로 정리했어요. AI한테 맡긴 것과 제가 정한 것을 표로 나눴고요,",
+     "이 사이트를 만든 방법 — AI 사용 지도", ("goto", "/process/")),
+    ("스크린샷으로 찾아서 고친 것, 숫자를 원자료랑 맞춰 보다가 뺀 것까지 남겨 뒀어요.",
+     "스크린샷으로 고친 것 · 숫자를 대조해 뺀 것", ("y", 900)),
+]
+MOBILE = [
+    ("휴대폰에서도 한번 볼게요.", "휴대폰 화면 (390px)", ("start", None)),
+    ("카드는 한 줄에 하나씩 쌓이고요.", "카드는 한 줄에 하나씩", ("sel", "#projects")),
+    ("케이스 페이지도 작은 화면에서 깨지지 않게 다듬었어요.", "케이스도 휴대폰에서 깨지지 않게", ("click", "a[href*='aniwhere-1']")),
+    ("그림이랑 표, 숫자 상자가 세로로 차례차례 이어져요.", "그림 · 표 · 숫자 상자가 세로로", ("sel", "#process")),
+    ("링크도 손가락으로 누르기 편한 크기로 맞췄어요. 봐 주셔서 감사합니다.", "링크는 누르기 쉬운 크기로 · 감사합니다", ("sel", "#links")),
+]
 
 CAPTION_JS = """
 window.__cap = (t) => {
   let el = document.getElementById('__cap');
   if (!el) {
     el = document.createElement('div'); el.id = '__cap';
-    el.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;max-width:88%;' +
-      'background:rgba(25,31,40,.92);color:#fff;font:700 20px/1.45 Pretendard,"Malgun Gothic",sans-serif;' +
-      'padding:12px 22px;border-radius:12px;text-align:center;letter-spacing:-.01em;pointer-events:none;transition:opacity .2s';
+    el.style.cssText = 'position:fixed;left:50%;bottom:BOTTOMpx;transform:translateX(-50%);z-index:9999;max-width:90%;' +
+      'background:rgba(25,31,40,.92);color:#fff;font:700 SIZEpx/1.45 Pretendard,"Malgun Gothic",sans-serif;' +
+      'padding:10px 20px;border-radius:12px;text-align:center;letter-spacing:-.01em;pointer-events:none';
     document.body.appendChild(el);
   }
   el.textContent = t; el.style.opacity = t ? 1 : 0;
@@ -30,9 +77,17 @@ window.__cap = (t) => {
 """
 
 
-def smooth_scroll(page, to_y=None, selector=None, ms=1600):
-    if selector:
-        to_y = page.evaluate(f"document.querySelector('{selector}').getBoundingClientRect().top + window.scrollY - 72")
+def duration(path):
+    err = subprocess.run([FF, "-i", str(path)], capture_output=True, text=True, errors="ignore").stderr
+    h, m, s = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err).groups()
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+async def make_voice(text, path):
+    await edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH).save(str(path))
+
+
+def smooth_scroll(page, to_y, ms=1500):
     page.evaluate(
         """([y, ms]) => new Promise(r => { const s = window.scrollY, d = y - s, t0 = performance.now();
         const f = (t) => { const k = Math.min(1, (t - t0) / ms); const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
@@ -41,74 +96,83 @@ def smooth_scroll(page, to_y=None, selector=None, ms=1600):
     )
 
 
-def cap(page, text, wait=2600):
-    page.evaluate("t => window.__cap(t)", text)
-    page.wait_for_timeout(wait)
+def act(page, kind, arg):
+    if kind == "y":
+        smooth_scroll(page, arg)
+    elif kind == "down":
+        smooth_scroll(page, page.evaluate("window.scrollY") + arg)
+    elif kind == "sel":
+        y = page.evaluate(f"document.querySelector('{arg}').getBoundingClientRect().top + window.scrollY - 72")
+        smooth_scroll(page, y, 1700)
+    elif kind == "click":
+        page.click(arg)
+        page.wait_for_load_state("networkidle")
+        page.wait_for_timeout(300)
+    elif kind == "goto":
+        page.goto(BASE + arg, wait_until="networkidle")
+        page.wait_for_timeout(300)
 
 
-def desktop(p, folder):
-    ctx = p.chromium.launch().new_context(viewport={"width": 1280, "height": 720}, record_video_dir=folder,
-                                          record_video_size={"width": 1280, "height": 720})
-    ctx.add_init_script(CAPTION_JS)
-    pg = ctx.new_page()
-    pg.goto(BASE + "/", wait_until="networkidle"); pg.wait_for_timeout(600)
-    cap(pg, "PM 김서안의 포트폴리오 — 첫 화면에 직군 · 한 줄 소개 · 강점 3개", 3800)
-    smooth_scroll(pg, 420); cap(pg, "강점마다 원자료가 있는 숫자를 하나씩 붙였습니다", 3200)
-    smooth_scroll(pg, selector="#projects"); cap(pg, "프로젝트 카드 3칸 — 1차 · 2차 ANI:WHERE, 세 번째는 4차에 채웁니다", 3600)
-    pg.click("a[href*='aniwhere-2']"); pg.wait_for_load_state("networkidle"); pg.wait_for_timeout(500)
-    cap(pg, "케이스 2 — 가도 되는지 1분 안에 판단하게 (ANI:WHERE 2차)", 3000)
-    smooth_scroll(pg, 560); cap(pg, "모든 케이스는 문제 → 판단 → 과정 → 결과 → 배운 점 → 링크 순서", 3200)
-    smooth_scroll(pg, selector="#decision"); cap(pg, "북극성 지표 하나를 고르고, 할 일 9개를 그 지표로 줄 세웠습니다", 3400)
-    smooth_scroll(pg, selector="#process"); cap(pg, "AI가 한 것과 내가 결정한 것을 나눠 적었습니다", 3200)
-    smooth_scroll(pg, selector="#result", ms=1800); cap(pg, "결과: 완결률 70.0% → 85.4% · 숫자마다 원자료 위치", 3400)
-    smooth_scroll(pg, pg.evaluate("window.scrollY") + 380); cap(pg, "나빠진 숫자(카페명 100% → 71%)와 아직 못 잰 것도 그대로 둡니다", 3800)
-    smooth_scroll(pg, selector="#links"); cap(pg, "링크: 공개 웹 · GitHub · PRD · 위임 로그", 2600)
-    pg.goto(BASE + "/#career", wait_until="networkidle"); pg.wait_for_timeout(400)
-    cap(pg, "경력 하이라이트 — Evolution · Coway · GreenCar", 3200)
-    smooth_scroll(pg, selector="#contact"); cap(pg, "연락하기 — 첫 화면에서 3번 안에", 2800)
-    pg.goto(BASE + "/process/", wait_until="networkidle"); pg.wait_for_timeout(400)
-    cap(pg, "이 사이트를 만든 방법 — AI 사용 지도", 2800)
-    smooth_scroll(pg, 900, ms=2000); cap(pg, "스크린샷으로 찾아 고친 것 · 숫자를 원자료와 대조해 뺀 것", 3600)
-    cap(pg, "", 300)
-    video = pg.video
+def record(p, folder, scenes, clips, viewport, mobile=False):
+    browser = p.chromium.launch()
+    ctx = browser.new_context(viewport=viewport, is_mobile=mobile, has_touch=mobile,
+                              record_video_dir=folder, record_video_size=viewport)
+    js = CAPTION_JS.replace("BOTTOM", "18" if mobile else "26").replace("SIZE", "15" if mobile else "20")
+    ctx.add_init_script(js)
+    page = ctx.new_page()
+    t0 = time.monotonic()
+    page.goto(BASE + "/", wait_until="networkidle")
+    page.wait_for_timeout(700)
+    starts = []
+    for (say, cap, (kind, arg)), clip in zip(scenes, clips):
+        start = time.monotonic()
+        starts.append(start - t0)
+        page.evaluate("t => window.__cap(t)", cap)  # 자막은 장면이 시작될 때 (페이지가 바뀌면 다시)
+        if kind != "start":
+            act(page, kind, arg)
+            page.evaluate("t => window.__cap(t)", cap)
+        left = clip["dur"] + 0.45 - (time.monotonic() - start)
+        if left > 0:
+            page.wait_for_timeout(int(left * 1000))
+    page.evaluate("t => window.__cap(t)", "")
+    page.wait_for_timeout(600)
+    video = page.video
     ctx.close()
-    return Path(video.path())
-
-
-def mobile(p, folder):
-    ctx = p.chromium.launch().new_context(viewport={"width": 390, "height": 720}, device_scale_factor=1, is_mobile=True,
-                                          has_touch=True, record_video_dir=folder, record_video_size={"width": 390, "height": 720})
-    ctx.add_init_script(CAPTION_JS.replace("font:700 20px", "font:700 15px").replace("bottom:28px", "bottom:18px"))
-    pg = ctx.new_page()
-    pg.goto(BASE + "/", wait_until="networkidle"); pg.wait_for_timeout(600)
-    cap(pg, "휴대폰 화면 (390px)", 2600)
-    smooth_scroll(pg, selector="#projects", ms=1800); cap(pg, "카드는 한 줄에 하나씩", 2400)
-    pg.click("a[href*='aniwhere-1']"); pg.wait_for_load_state("networkidle"); pg.wait_for_timeout(500)
-    cap(pg, "케이스 1도 휴대폰에서 깨지지 않게", 2400)
-    smooth_scroll(pg, selector="#process", ms=2200); cap(pg, "화면 그림 · 표 · 숫자 상자가 세로로", 2600)
-    smooth_scroll(pg, selector="#links", ms=2000); cap(pg, "링크도 누르기 쉬운 크기로", 2400)
-    cap(pg, "", 300)
-    video = pg.video
-    ctx.close()
-    return Path(video.path())
+    browser.close()
+    return Path(video.path()), starts
 
 
 def main():
     tmp = Path(tempfile.mkdtemp())
+    clips = {"d": [], "m": []}
+    for key, scenes in (("d", DESKTOP), ("m", MOBILE)):
+        for i, (say, _, _) in enumerate(scenes):
+            path = tmp / f"{key}{i:02d}.mp3"
+            asyncio.run(make_voice(say, path))
+            clips[key].append({"path": path, "dur": duration(path)})
     with sync_playwright() as p:
-        d = desktop(p, tmp / "d")
-        m = mobile(p, tmp / "m")
-    ff = imageio_ffmpeg.get_ffmpeg_exe()
+        dv, dstarts = record(p, tmp / "d", DESKTOP, clips["d"], {"width": 1280, "height": 720})
+        mv, mstarts = record(p, tmp / "m", MOBILE, clips["m"], {"width": 390, "height": 720}, mobile=True)
+    # 1) 화면: 넓은 화면 + 휴대폰(가운데, 양옆 흰 여백) 이어 붙이기
+    silent = tmp / "silent.mp4"
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(dv), "-i", str(mv), "-filter_complex",
+                    "[0:v]fps=30,scale=1280:720,setsar=1[a];[1:v]fps=30,pad=1280:720:(ow-iw)/2:0:white,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]",
+                    "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", str(silent)], check=True)
+    # 2) 음성: 장면 시작 시각에 맞춰 늦춰서 섞기 (넓은 화면 영상 길이만큼 휴대폰 쪽을 밀어 줌)
+    dlen = duration(dv)
+    items = [(c["path"], s) for c, s in zip(clips["d"], dstarts)] + [(c["path"], dlen + s) for c, s in zip(clips["m"], mstarts)]
+    args, chains = [FF, "-y", "-loglevel", "error", "-i", str(silent)], []
+    for k, (path, at) in enumerate(items, start=1):
+        args += ["-i", str(path)]
+        ms = int(max(0, at + 0.15) * 1000)
+        chains.append(f"[{k}:a]adelay={ms}|{ms}[a{k}]")
+    mix = "".join(f"[a{k}]" for k in range(1, len(items) + 1))
+    filt = ";".join(chains) + f";{mix}amix=inputs={len(items)}:normalize=0,loudnorm=I=-16:TP=-1.5[aout]"
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    # 넓은 화면 영상 + 휴대폰 영상(가운데 놓고 양옆 흰 여백)을 이어 붙여 mp4 로
-    subprocess.run([
-        ff, "-y", "-loglevel", "error", "-i", str(d), "-i", str(m), "-filter_complex",
-        "[0:v]fps=30,scale=1280:720,setsar=1[a];[1:v]fps=30,pad=1280:720:(ow-iw)/2:0:white,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v]",
-        "-map", "[v]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart", str(OUT),
-    ], check=True)
+    subprocess.run(args + ["-filter_complex", filt, "-map", "0:v", "-map", "[aout]", "-c:v", "copy",
+                           "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(OUT)], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
-    dur = subprocess.run([ff, "-i", str(OUT)], capture_output=True, text=True, errors="ignore").stderr
-    print("ok", OUT, [l.strip() for l in dur.splitlines() if "Duration" in l])
+    print("ok", OUT, f"{duration(OUT):.1f}s")
 
 
 if __name__ == "__main__":

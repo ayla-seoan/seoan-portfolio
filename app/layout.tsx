@@ -4,11 +4,11 @@ import "./globals.css";
 import { CONTACT } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "김서안 · PM 포트폴리오",
-  description: "흩어진 문제를 정책과 지표로 정리하는 PM, 김서안의 포트폴리오. ANI:WHERE 1차 · 2차 케이스와 8년 9개월의 서비스 기획 경력.",
+  title: "김서안 · PO 포트폴리오",
+  description: "흩어진 문제를 정책과 지표로 정리하는 PO, 김서안의 포트폴리오. ANI:WHERE 1차 · 2차 케이스와 8년 9개월의 서비스 기획 경력.",
   openGraph: {
-    title: "김서안 · PM 포트폴리오",
-    description: "흩어진 문제를 정책과 지표로 정리하는 PM",
+    title: "김서안 · PO 포트폴리오",
+    description: "흩어진 문제를 정책과 지표로 정리하는 PO",
     type: "website",
   },
 };

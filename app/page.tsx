@@ -63,9 +63,9 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="wrap">
-          <span className="role">PM · 서비스 기획 · 8년 9개월</span>
+          <span className="role">PO · 서비스 기획 · 8년 9개월</span>
           <h1 id="hero-title">
-            흩어진 문제를 <em>정책과 지표</em>로 정리하는 PM, 김서안입니다
+            흩어진 문제를 <em>정책과 지표</em>로 정리하는 PO, 김서안입니다
           </h1>
           <p className="lead">
             카셰어링 · 렌탈 · 글로벌 iGaming 서비스를 기획부터 운영까지 맡았습니다. 지금은 AI로 직접 서비스를 만들고, 숫자로 확인합니다.
@@ -123,10 +123,10 @@ export default function Home() {
               <div className="body">
                 <span className="meta">CASE 03 · 최종 프로젝트</span>
                 <h3>
-                  ANI:WHERE 실사용자 검증
-                  <span>실제 팬에게 써 보게 하고 A/B로 재기</span>
+                  준비 중
+                  <span>4차 · 3주 동안 만듭니다</span>
                 </h3>
-                <p>2차에서 비어 있던 칸, '실사용자 대상 가설 검증'을 3주 동안 채웁니다.</p>
+                <p>역량 매트릭스의 빈칸(❌)을 채우는 프로젝트를 이 자리에 같은 틀로 넣습니다.</p>
               </div>
             </div>
           </div>
@@ -216,7 +216,6 @@ export default function Home() {
             <div className="contact-links">
               <a href={`mailto:${CONTACT.email}`}>이메일 <span>{CONTACT.email}</span></a>
               <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">GitHub <span>ayla-seoan</span></a>
-              <a href={CONTACT.notion} target="_blank" rel="noopener noreferrer">노션 포트폴리오 <span>aylakor.notion.site</span></a>
             </div>
           </div>
         </div>

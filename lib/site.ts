@@ -1,4 +1,4 @@
-// 사이트 전체에서 쓰는 주소 · 연락처. 연락처는 이메일 · GitHub · 노션 포트폴리오만 둔다 (전화번호 · 집 주소 넣지 않음).
+// 사이트 전체에서 쓰는 주소 · 연락처. 연락처는 이메일 · GitHub 만 둔다 (전화번호 · 집 주소 넣지 않음). 노션 · CV 는 경력 칸의 '자세히' 링크로만 쓴다.
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const asset = (p: string) => `${BASE}${p}`;
 
