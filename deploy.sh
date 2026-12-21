@@ -2,6 +2,8 @@
 # GitHub Pages 배포: 주소 앞부분(/seoan-portfolio)을 붙여 만든 out/ 폴더를 gh-pages 브랜치에 올린다.
 set -euo pipefail
 cd "$(dirname "$0")"
+# Windows Git Bash 가 /seoan-portfolio 를 C:/Program Files/Git/... 로 바꾸지 않게
+export MSYS_NO_PATHCONV=1 MSYS2_ENV_CONV_EXCL="NEXT_PUBLIC_BASE_PATH"
 NEXT_PUBLIC_BASE_PATH=/seoan-portfolio npx next build
 touch out/.nojekyll
 REMOTE=$(git remote get-url origin)
