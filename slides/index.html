@@ -80,7 +80,7 @@ td:first-child{font-weight:700;white-space:nowrap}
     <tr><td>2. 케이스 하나 깊게</td><td>ANI:WHERE 2차: 북극성 지표 70.0% → 85.4%, 팬 34명 테스트</td><td>2분 30초</td></tr>
     <tr><td>3. 사이트를 만든 방법</td><td>DESIGN.md 규칙, 30초 테스트, 원자료와 맞지 않아 뺀 숫자</td><td>1분</td></tr>
     <tr><td>4. 스레드 질문</td><td>둘러보기 때 받은 질문 2~3개</td><td>1분</td></tr>
-    <tr><td>5. 다음 3주</td><td>X(없음) 칸 → 최종 프로젝트 후보, 성공 지표, 일정</td><td>1분 30초</td></tr>
+    <tr><td>5. 다음 3주</td><td>X(없음) 칸 → 최종 프로젝트(ANI:WHERE 업데이트), 성공 지표, 일정</td><td>1분 30초</td></tr>
   </table>
   <div class="foot"><span>김서안 · PO</span><span>2</span></div>
 </section>
@@ -167,7 +167,7 @@ td:first-child{font-weight:700;white-space:nowrap}
     <div class="metric"><p class="lb">팝업 하나 찾는 시간 (A/B)<i>나아짐</i></p><p class="v"><span class="b">409.4초</span><span class="t">→</span><span class="a">138.4초</span></p><p>A 평소 방법(34명) vs B ANI:WHERE(해낸 32명). 목표 60초에는 못 미침</p></div>
     <div class="metric down"><p class="lb">공지 칸 채우기 · 카페명 인식<i>나빠짐</i></p><p class="v"><span class="b">100%</span><span class="t">→</span><span class="a">71%</span></p><p>AI를 규칙으로 바꾸며 나빠진 숫자. 다음에 고칠 거리로 남겨 둠</p></div>
   </div>
-  <div class="fill" style="margin-top:28px;color:var(--ink);border-color:var(--line);background:var(--surface)">한계: 시간은 참가자가 고른 구간값이고 같은 사람이 A·B를 둘 다 답함. 평소보다 편함 3.0/5. 막힌 곳(캘린더 16번, 공지 링크 14번)은 아직 못 고침 → 다음 3주</div>
+  <div class="fill" style="margin-top:28px;color:var(--ink);border-color:var(--line);background:var(--surface)">아쉬운 점: 첫 과업 평균 60초 목표 미달, 평소보다 편함 3.0/5, 막힌 곳(캘린더 16번, 공지 링크 14번). 시간은 참가자가 고른 구간값 → 최종 프로젝트에서 고침</div>
   <div class="foot"><span>김서안 · PO</span><span>8</span></div>
 </section>
 
@@ -204,24 +204,25 @@ td:first-child{font-weight:700;white-space:nowrap}
     <tr><th>역량 (공고)</th><th>1차 · 2차 · 경력의 증거</th><th>판정</th></tr>
     <tr><td>1. 문제 정의와 지표 설계<br><span style="font-weight:500;color:var(--ink3);font-size:19px">쏘카 · 케이카 · 현대차 · 티맵</span></td><td>북극성 지표 70.0% → 85.4%, 그린카 업데이트 매출 30%↑</td><td><span class="mark" style="background:var(--as);color:var(--accent)">O</span></td></tr>
     <tr><td>2. 예외 상황을 정책 · 요구사항으로<br><span style="font-weight:500;color:var(--ink3);font-size:19px">쏘카 · 케이카 · 티맵</span></td><td>예외 19가지를 정책으로, 승인제 대신 되돌리기, 코웨이 유출 0건</td><td><span class="mark" style="background:var(--as);color:var(--accent)">O</span></td></tr>
-    <tr><td>3. 사용자 데이터로 가설 검증<br><span style="font-weight:500;color:var(--ink3);font-size:19px">쏘카 · 지바이크</span></td><td>팬 34명 테스트, 과업 성공률 92.6%. 다만 시간은 구간값이고 한 그룹 비교</td><td><span class="mark" style="background:var(--surface);color:var(--ink);border:1.5px solid var(--line)">△</span></td></tr>
-    <tr><td>4. 출시 후 지표로 개선 (배포 전후 · A/B)<br><span style="font-weight:500;color:var(--ink3);font-size:19px">쏘카 · 지바이크 · 티맵</span></td><td>막힌 곳은 찾았지만 고친 뒤 다시 재지 못함, 두 그룹 A/B 없음</td><td><span class="mark" style="background:var(--ink);color:#fff">X</span></td></tr>
+    <tr><td>3. 사용자 데이터로 가설 검증<br><span style="font-weight:500;color:var(--ink3);font-size:19px">쏘카 · 지바이크</span></td><td>팬 34명 사용자 테스트와 A/B: 성공률 92.6%, 409.4초 → 138.4초, 막힌 곳 9가지 찾음</td><td><span class="mark" style="background:var(--as);color:var(--accent)">O</span></td></tr>
+    <tr><td>4. 출시 후 지표로 개선 (배포 전후 · A/B)<br><span style="font-weight:500;color:var(--ink3);font-size:19px">쏘카 · 지바이크 · 티맵</span></td><td>고칠 곳은 찾았지만 업데이트를 내고 이용 지표로 전후를 비교한 기록은 없음</td><td><span class="mark" style="background:var(--ink);color:#fff">X</span></td></tr>
     <tr><td>5. 생성형 AI 실무 활용<br><span style="font-weight:500;color:var(--ink3);font-size:19px">케이카(필수) · 쏘카 · 티맵</span></td><td>서브에이전트, 훅, RAG, MCP 서버, AI 실수 61건 기록</td><td><span class="mark" style="background:var(--as);color:var(--accent)">O</span></td></tr>
   </table>
-  <p class="lead" style="font-size:21px;color:var(--ink3);margin-top:20px">O 행동과 숫자가 있음 · △ 했지만 근거가 약함 · X 없음. X와 △ 칸을 최종 프로젝트에서 채웁니다</p>
+  <p class="lead" style="font-size:21px;color:var(--ink3);margin-top:20px">O 행동과 숫자가 있음 · △ 했지만 근거가 약함 · X 없음. X 칸을 최종 프로젝트에서 채웁니다</p>
   <div class="foot"><span>김서안 · PO</span><span>11</span></div>
 </section>
 
-<!-- 12. 최종 프로젝트 후보 -->
+<!-- 12. 최종 프로젝트 -->
 <section class="s">
-  <div class="top"><span><b>05</b> 다음 3주 · 최종 프로젝트 후보</span><span class="time">1분 30초</span></div>
-  <h2>X 칸 '출시 후 지표로 개선'을 채울 후보 3개, <em>추천은 A</em></h2>
-  <div class="grid3" style="margin-top:40px">
-    <div class="box blue"><p class="k">A · 추천</p><h3>막힌 곳 고치고 다시 재기</h3><p>캘린더(16번)와 공지 링크(14번)에서 막힌 곳을 고치고, 스톱워치와 두 그룹 A/B로 다시 잽니다.</p><p class="proof">지표 · 첫 과업 평균 60초 이하 · 캘린더 과업 85.3% → 95%+ · 두 그룹 실측 시간<br>채울 역량 · 4번 X → O, 3번 △ → O</p></div>
-    <div class="box"><p class="k">B</p><h3>다시 올 이유 만들기</h3><p>평소보다 편함 3.0/5. 바라는 점 1위인 작품별 모아보기와 새 팝업 알림을 넣고 2주 재방문을 잽니다.</p><p class="proof">지표 · 2주 재방문율 · 편함 3.0 → 4.0+<br>위험 · 3주 안에는 재방문 숫자가 덜 쌓임</p></div>
-    <div class="box"><p class="k">C</p><h3>모빌리티 예외 정책 프로토타입</h3><p>지원 공고의 도메인(쏘카, 현대차, 지바이크)에 맞춘 반납·주차 예외 정책과 화면.</p><p class="proof">도메인은 맞지만 X 칸을 채우지 못함<br>실제 사용자와 출시가 없음</p></div>
+  <div class="top"><span><b>05</b> 다음 3주 · 최종 프로젝트</span><span class="time">1분 30초</span></div>
+  <h2>최종 프로젝트는 <em>ANI:WHERE 업데이트</em>입니다</h2>
+  <p class="lead" style="font-size:24px;margin-top:-8px">테스트와 A/B는 끝났습니다. 거기서 나온 막힌 곳과 바라는 점으로 업데이트를 내보내고, 출시 전후 이용 지표를 비교해 X 칸 '출시 후 지표로 개선'을 채웁니다.</p>
+  <div class="grid3" style="margin-top:28px">
+    <div class="box blue"><p class="k">1주차 · 막힌 곳 고치기</p><h3>공지 링크 · 캘린더 · 필터</h3><p>공식 공지 링크를 위로, 캘린더를 지도 밖으로 꺼내 팔로우한 팝업이 바로 보이게, '이번 주말' 버튼 하나로.</p><p class="proof">근거 · 캘린더 16번 · 공지 링크 14번 · 필터 7번 막힘</p></div>
+    <div class="box"><p class="k">2주차 · 바라는 점</p><h3>작품별 모아보기 · 소진 표시</h3><p>작품별 페이지, 특전·굿즈 소진 표시(제보 → 운영자 확인), 시간이 남으면 예약 오픈 앱 안 알림.</p><p class="proof">근거 · 작품별 모아보기 5명 · 굿즈·특전 6명 · 알림 5명</p></div>
+    <div class="box"><p class="k">3주차 · 전후 비교</p><h3>출시 전 1주 vs 출시 후 2주</h3><p>공지 링크 누른 비율, 팔로우 후 캘린더 연 비율, 첫 화면 → 상세 시간(목표 60초 이하), 완결률 85% 이상 유지.</p><p class="proof">케이스 3 정리 · 이력서 · 최종 발표</p></div>
   </div>
-  <p class="lead" style="font-size:22px;color:var(--ink3)">A의 3주: 1주차 고치기와 대면 5명 → 2주차 두 그룹 A/B 10명 이상과 두 번째 개선 → 3주차 전후 비교, 케이스 3, 이력서, 최종 발표 (주제는 4차 첫날 전에 확정)</p>
+  <p class="lead" style="font-size:22px;color:var(--ink3)">이벤트 기록은 이름·연락처 없이 익명 횟수만 셉니다. 결과가 예상과 달라도 그대로 씁니다.</p>
   <div class="foot"><span>김서안 · PO</span><span>12</span></div>
 </section>
 

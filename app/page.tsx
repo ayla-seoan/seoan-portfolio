@@ -124,9 +124,9 @@ export default function Home() {
                 <span className="meta">CASE 03 · 최종 프로젝트</span>
                 <h3>
                   준비 중
-                  <span>4차에 3주 동안 만듭니다</span>
+                  <span>ANI:WHERE 업데이트 · 4차에 3주 동안</span>
                 </h3>
-                <p>역량 매트릭스에서 비어 있는 칸(❌)을 채울 프로젝트가 같은 틀로 이 자리에 들어옵니다.</p>
+                <p>사용자 테스트에서 나온 막힌 곳과 바라는 점으로 ANI:WHERE를 업데이트하고, 출시 전후 숫자를 같은 틀로 이 자리에 넣습니다.</p>
               </div>
             </div>
           </div>

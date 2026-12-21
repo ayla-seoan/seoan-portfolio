@@ -7,7 +7,7 @@
 | 사이트 | https://ayla-seoan.github.io/seoan-portfolio/ |
 | 케이스 1 | ANI:WHERE 1차: 누구나 등록하는 애니 팝업 지도 (`/cases/aniwhere-1/`) |
 | 케이스 2 | ANI:WHERE 2차: 가도 되는지 1분 안에 판단하게 (`/cases/aniwhere-2/`) |
-| 케이스 3 | 최종 프로젝트: 준비 중(4차) |
+| 케이스 3 | 최종 프로젝트: ANI:WHERE 업데이트, 준비 중(4차) |
 
 ## 무엇이 들어 있나
 
@@ -17,7 +17,7 @@
 | `DESIGN.md` | 색 3개 · 글꼴 · 글자 크기 · 여백 · 하지 말 것 |
 | `CLAUDE.md` | AI가 이 저장소에서 매번 읽는 규칙 |
 | `docs/역량매트릭스_김서안.md` | 타겟 공고 5개 → 역량 5개 × 증거, ⭕ / △ / ❌ |
-| `docs/최종기획_김서안.md` | ❌ 칸을 채우는 최종 프로젝트 후보 3개 비교 + 추천 1개 (1장) |
+| `docs/최종기획_김서안.md` | ❌ 칸을 채우는 최종 프로젝트(ANI:WHERE 업데이트) 1장 |
 | `docs/user-test/` | ANI:WHERE 2차 사용자 테스트 34명 정리와 익명 원자료(CSV) |
 | `docs/위임로그/김서안.md` | AI에게 맡긴 일 6칸 기록 (목표 · 프롬프트 · 결과 · 검증 · 수정 · 배운 점) |
 | `prompts/` | 사이트를 만들 때 쓴 프롬프트 |
@@ -33,7 +33,7 @@
 | 케이스 글 | Claude Code + ANI:WHERE 레포 문서 | `prompts/02_케이스.md` | 넣을 숫자 · 뺄 숫자, '아직 측정하지 못한 것' |
 | 화면 점검 | Claude Code + Playwright 스크린샷 | `prompts/03_화면점검.md` · `qa/shots.py` | 고칠 곳 5가지와 순서 |
 | 사용자 테스트 정리 | Claude Code + 구글 시트(테스트 34명) | `prompts/05_설문정리.md` | 관리자 화면과 같은 '정리' 탭으로 세기, 구간값이라고 밝히기 |
-| 역량 매트릭스 · 최종 기획 | Claude Code + 채용 공고 5개 | `prompts/04_매트릭스.md` | ⭕ / △ / ❌ 판정, 최종 프로젝트 후보 3개 중 추천 |
+| 역량 매트릭스 · 최종 기획 | Claude Code + 채용 공고 5개 | `prompts/04_매트릭스.md` | ⭕ / △ / ❌ 판정, 최종 프로젝트와 업데이트 순서 |
 | 시연 영상 · 목소리 | Playwright 녹화 + edge-tts(음성 합성) | `qa/demo_video.py` | 대본, 장면 순서, 목소리 |
 | 배포 | Claude Code + GitHub Pages | `deploy.sh` | 공개 저장소, 키 · 개인정보 없음 확인 |
 

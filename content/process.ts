@@ -5,7 +5,7 @@ export const AI_MAP: [string, string, string, string][] = [
   ["케이스 글 2개", "Claude Code + ANI:WHERE 레포 문서", "prompts/02_케이스.md", "넣을 숫자와 뺄 숫자, '아직 측정하지 못한 것' 칸"],
   ["넓은 화면·휴대폰 점검", "Claude Code + Playwright 스크린샷", "prompts/03_화면점검.md", "1440px과 390px에서 어색한 곳, 고칠 순서"],
   ["사용자 테스트 정리", "Claude Code + 구글 시트(테스트 34명)", "prompts/05_설문정리.md", "관리자 화면과 같은 '정리' 탭으로 세기, '자기 보고'라고 밝히기"],
-  ["역량 매트릭스·최종 기획", "Claude Code + 채용 공고 5개", "prompts/04_매트릭스.md", "⭕ / △ / ❌ 판정, 최종 프로젝트 후보 3개 중 무엇을 추천할지"],
+  ["역량 매트릭스·최종 기획", "Claude Code + 채용 공고 5개", "prompts/04_매트릭스.md", "⭕ / △ / ❌ 판정, 최종 프로젝트를 ANI:WHERE 업데이트로 정한 것과 업데이트 순서"],
   ["시연 영상·목소리", "Playwright 녹화 + edge-tts(음성 합성)", "qa/demo_video.py", "말할 내용(대본)과 순서, 목소리 고르기"],
   ["배포", "GitHub Pages (gh-pages 브랜치)", "deploy.sh", "공개 저장소에 키나 토큰이 없는지 확인"],
 ];
