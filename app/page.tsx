@@ -7,19 +7,19 @@ const STRENGTHS = [
   {
     n: "01",
     title: "문제 정의와 지표 설계",
-    body: "고칠 문제를 하나로 좁히고, 잴 수 있는 지표로 바꿉니다.",
+    body: "고칠 문제를 하나로 좁힌 뒤, 잴 수 있는 지표를 붙입니다.",
     proof: <>ANI:WHERE 북극성 지표 <b>70.0% → 85.4%</b></>,
   },
   {
     n: "02",
     title: "예외를 정책으로",
-    body: "터질 일을 먼저 적고, 정책과 화면으로 막습니다.",
-    proof: <>예외 상황 <b>19가지</b> 정책화 · 코웨이 개인정보 유출 <b>0건</b></>,
+    body: "생길 수 있는 예외를 먼저 적어 두고 정책과 화면으로 막습니다.",
+    proof: <>예외 <b>19가지</b>를 정책으로 · 코웨이 개인정보 유출 <b>0건</b></>,
   },
   {
     n: "03",
-    title: "AI로 만들고, 원자료로 확인",
-    body: "코드와 초안은 AI에게 맡기고, 숫자는 원자료와 대조합니다.",
+    title: "AI로 만들고 원자료로 확인",
+    body: "코드와 초안은 AI에게 맡기되, 숫자는 제가 원자료와 맞춰 봅니다.",
     proof: <>Claude Code로 서비스 <b>2번 배포</b> · AI 실수 <b>61건</b> 기록</>,
   },
 ];
@@ -30,7 +30,7 @@ const JOBS = [
     co: "Evolution",
     pos: "Cross-border PM · UX Strategy",
     title: "글로벌 iGaming 서비스 인프라 최적화",
-    body: "콜롬비아 · 라트비아 · 몰타 · 스페인 지사와 영어로 협업했습니다. 국가별 지연 시간을 분석해 먼저 대응할 지역을 고르고, 응답이 늦을 때의 화면 흐름과 예외 시나리오를 설계했습니다.",
+    body: "콜롬비아, 라트비아, 몰타, 스페인 지사와 영어로 일했습니다. 나라별 지연 시간을 비교해 먼저 손볼 지역을 정했고, 응답이 늦을 때 보여 줄 화면 흐름과 예외 시나리오를 짰습니다.",
     result: <>진입 성공률 <strong>15%↑</strong> · 실시간 베팅 실패율 <strong>20%↓</strong> · 서버 최대 동시 연결 수 <strong>40%↑</strong></>,
   },
   {
@@ -38,7 +38,7 @@ const JOBS = [
     co: "Coway",
     pos: "PM · 서비스 기획 · UX 리드",
     title: "실시간 코디매칭 서비스",
-    body: "고객 위치와 지역 · 지사 · 코디 수를 기준으로 상담 기회를 나누는 매칭 규칙을 정했습니다. 휴대폰 번호는 안심번호로 암호화해 저장하고, 스팸 고객 정책을 만들었습니다.",
+    body: "고객 위치와 지역, 지사, 코디 수에 따라 상담 기회를 나누는 매칭 규칙을 만들었습니다. 휴대폰 번호는 안심번호로 암호화해 저장했고 스팸 고객 정책도 세웠습니다.",
     result: <>상담 대기 시간 <strong>20%↓</strong> · 고객 만족도 <strong>30%↑</strong> · 개인정보 유출 <strong>0건</strong></>,
   },
   {
@@ -46,7 +46,7 @@ const JOBS = [
     co: "GreenCar",
     pos: "PM · 서비스 기획 · UX 리드",
     title: "카셰어링 앱 V3.0 전면 개편",
-    body: "4년 만의 앱 개편을 이끌었습니다. 예약 결제를 웹 기반으로 바꿔 5단계를 3단계로 줄이고, 통신사 멤버십 · 간편결제 · 알림센터를 넣었습니다.",
+    body: "4년 만에 하는 앱 개편을 맡았습니다. 예약 결제를 웹으로 옮겨 5단계를 3단계로 줄였고, 통신사 멤버십과 간편결제, 알림센터를 새로 넣었습니다.",
     result: <>업데이트 매출 <strong>30%↑</strong> · 평균 이용 시간 <strong>15%↑</strong> · 스마트키 정확도 <strong>80% → 88%</strong></>,
   },
 ];
@@ -68,7 +68,7 @@ export default function Home() {
             흩어진 문제를 <em>정책과 지표</em>로 정리하는 PO, 김서안입니다
           </h1>
           <p className="lead">
-            카셰어링 · 렌탈 · 글로벌 iGaming 서비스를 기획부터 운영까지 맡았습니다. 지금은 AI로 직접 서비스를 만들고, 숫자로 확인합니다.
+            카셰어링, 렌탈, 글로벌 iGaming 서비스를 기획하고 운영해 왔습니다. 요즘은 AI로 서비스를 직접 만들고, 잘 됐는지는 숫자로 확인합니다.
           </p>
           <div className="actions">
             <Link href="/#projects" className="btn primary">
@@ -96,7 +96,7 @@ export default function Home() {
         <div className="wrap">
           <p className="eyebrow">PROJECTS</p>
           <h2 className="h2" id="projects-title">프로젝트</h2>
-          <p className="lead">모든 프로젝트를 문제 → 판단 → 과정 → 결과 → 배운 점 순서로 정리했습니다. 숫자는 원자료가 있는 것만 썼습니다.</p>
+          <p className="lead">프로젝트마다 문제, 판단, 과정, 결과, 배운 점 순서로 정리했습니다. 숫자는 원자료가 남아 있는 것만 씁니다.</p>
           <div className="cards">
             {CASES.map((c) => (
               <Link href={`/cases/${c.slug}/`} className="card" key={c.slug}>
@@ -124,9 +124,9 @@ export default function Home() {
                 <span className="meta">CASE 03 · 최종 프로젝트</span>
                 <h3>
                   준비 중
-                  <span>4차 · 3주 동안 만듭니다</span>
+                  <span>4차에 3주 동안 만듭니다</span>
                 </h3>
-                <p>역량 매트릭스의 빈칸(❌)을 채우는 프로젝트를 이 자리에 같은 틀로 넣습니다.</p>
+                <p>역량 매트릭스에서 비어 있는 칸(❌)을 채울 프로젝트가 같은 틀로 이 자리에 들어옵니다.</p>
               </div>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function Home() {
         <div className="wrap">
           <p className="eyebrow">CAREER</p>
           <h2 className="h2" id="career-title">경력 하이라이트</h2>
-          <p className="lead">8년 9개월 동안 모빌리티 · 렌탈 · 글로벌 서비스를 기획부터 운영까지 맡았습니다.</p>
+          <p className="lead">8년 9개월 동안 모빌리티, 렌탈, 글로벌 서비스의 기획과 운영을 맡았습니다.</p>
           <div className="career">
             {JOBS.map((j) => (
               <article className="job" key={j.co}>
@@ -178,15 +178,15 @@ export default function Home() {
           <div className="about">
             <div className="text">
               <p>
-                저는 무엇을 만들지보다 <b>무엇을 포기할지</b>를 먼저 정합니다. ANI:WHERE 1차에서는 등록 승인 절차를 빼는 대신 수정 이력과 되돌리기를 넣었고, 2차에서는 할 일 9개를 '사용자 비율 × 해결 정도 ÷ 드는 날'로 줄 세웠습니다.
+                저는 무엇을 만들지보다 <b>무엇을 포기할지</b>를 먼저 정합니다. ANI:WHERE 1차에서는 등록 승인 절차를 빼는 대신 수정 이력과 되돌리기를 넣었고, 2차에서는 할 일 9개의 순서를 '사용자 비율 × 해결 정도 ÷ 드는 날'로 매겼습니다.
               </p>
               <p>
-                AI에게는 코드와 초안을 맡깁니다. 그 대신 <b>숫자는 원자료와 대조</b>합니다. 대조하지 못한 숫자는 쓰지 않고, 비어 있으면 비어 있다고 적습니다.
+                코드와 초안은 AI에게 맡기고, <b>숫자는 제가 원자료와 맞춰 봅니다</b>. 맞춰 보지 못한 숫자는 쓰지 않습니다. 빈칸이면 빈칸이라고 적어 둡니다.
               </p>
               <div className="rules" aria-label="AI를 쓰는 규칙">
                 <p className="rule"><span className="n">1</span>지켜야 할 규칙은 CLAUDE.md에 적어 AI가 매번 읽게 합니다.</p>
                 <p className="rule"><span className="n">2</span>AI가 만든 결과는 자동 테스트와 원자료로 확인합니다.</p>
-                <p className="rule"><span className="n">3</span>AI가 틀린 것은 한 줄씩 기록하고, 같은 실수를 막는 규칙으로 바꿉니다.</p>
+                <p className="rule"><span className="n">3</span>AI가 틀리면 한 줄씩 적어 두고, 다시 틀리지 않게 규칙을 고칩니다.</p>
               </div>
             </div>
             <div className="tools">
@@ -211,7 +211,7 @@ export default function Home() {
             <div>
               <p className="eyebrow">CONTACT</p>
               <h2 id="contact-title">함께 풀 문제가 있다면 연락 주세요</h2>
-              <p>서비스 기획 · PM · PO 포지션을 찾고 있습니다. 서울 · 경기, 바로 입사할 수 있습니다.</p>
+              <p>PO, PM, 서비스 기획 자리를 찾고 있습니다. 서울·경기라면 바로 일을 시작할 수 있습니다.</p>
             </div>
             <div className="contact-links">
               <a href={`mailto:${CONTACT.email}`}>이메일 <span>{CONTACT.email}</span></a>

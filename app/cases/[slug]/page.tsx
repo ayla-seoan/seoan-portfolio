@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const PARTS = [
   ["problem", "문제"],
-  ["decision", "내 역할 · 판단"],
+  ["decision", "제 역할과 판단"],
   ["process", "과정"],
   ["result", "결과"],
   ["lesson", "배운 점"],
@@ -81,8 +81,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             </section>
 
             <section className="part" id="decision">
-              <div className="part-h"><span className="n">02</span><h2>내 역할 · 판단</h2></div>
-              <p className="intro">{c.role}. 무엇을 남기고 무엇을 뺄지는 직접 정했습니다.</p>
+              <div className="part-h"><span className="n">02</span><h2>제 역할과 판단</h2></div>
+              <p className="intro">{c.role}. 무엇을 남기고 뺄지는 제가 정했습니다.</p>
               {c.decisions.map((d, i) => (
                 <div className="decision" key={d.title}>
                   <h3><small>판단 {i + 1}</small>{d.title}</h3>
@@ -99,14 +99,14 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             </section>
 
             <section className="part" id="process">
-              <div className="part-h"><span className="n">03</span><h2>과정 — AI가 한 것, 내가 결정한 것</h2></div>
+              <div className="part-h"><span className="n">03</span><h2>과정: AI가 한 것, 제가 정한 것</h2></div>
               <div className="split">
                 <div className="ai">
                   <h3>AI가 한 것</h3>
                   <ul>{c.ai.map((s) => <li key={s}>{s}</li>)}</ul>
                 </div>
                 <div className="me">
-                  <h3>내가 결정한 것</h3>
+                  <h3>제가 정한 것</h3>
                   <ul>{c.me.map((s) => <li key={s}>{s}</li>)}</ul>
                 </div>
               </div>
@@ -131,7 +131,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
             <section className="part" id="result">
               <div className="part-h"><span className="n">04</span><h2>결과</h2></div>
-              <p className="intro">숫자마다 원자료 위치를 함께 적었습니다. 나빠진 숫자도 그대로 둡니다.</p>
+              <p className="intro">숫자마다 원자료가 어디 있는지 같이 적었습니다. 나빠진 숫자도 숨기지 않았습니다.</p>
               <div className="metrics">
                 {c.metrics.map((m) => (
                   <div className={`metric ${m.tone ?? "plain"}`} key={m.label}>
