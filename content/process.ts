@@ -1,18 +1,18 @@
 // '이 사이트를 만든 방법' 페이지의 기록. 실제로 있었던 일만 적는다 (docs/위임로그/김서안.md 와 같은 내용).
 export const AI_MAP: [string, string, string, string][] = [
-  ["첫 화면", "Claude Code", "prompts/01_첫화면.md", "한 줄 소개, 강점 3개와 근거 숫자, 연락처는 이메일과 GitHub만"],
-  ["디자인 규칙", "Claude Code", "DESIGN.md", "색 3개(글자, 바탕, 강조 파랑)와 Pretendard 하나, 나빠진 숫자도 같은 무게로 보여 주기"],
-  ["케이스 글 2개", "Claude Code + ANI:WHERE 레포 문서", "prompts/02_케이스.md", "넣을 숫자와 뺄 숫자, '아직 측정하지 못한 것' 칸"],
-  ["넓은 화면·휴대폰 점검", "Claude Code + Playwright 스크린샷", "prompts/03_화면점검.md", "1440px과 390px에서 어색한 곳, 고칠 순서"],
-  ["사용자 테스트 정리", "Claude Code + 구글 시트(테스트 34명)", "prompts/05_설문정리.md", "관리자 화면과 같은 '정리' 탭으로 세기, '자기 보고'라고 밝히기"],
-  ["역량 매트릭스·최종 기획", "Claude Code + 채용 공고 5개", "prompts/04_매트릭스.md", "⭕ / △ / ❌ 판정, 최종 프로젝트를 ANI:WHERE 업데이트로 정한 것과 업데이트 순서"],
-  ["시연 영상·목소리", "Playwright 녹화 + edge-tts(음성 합성)", "qa/demo_video.py", "말할 내용(대본)과 순서, 목소리 고르기"],
-  ["배포", "GitHub Pages (gh-pages 브랜치)", "deploy.sh", "공개 저장소에 키나 토큰이 없는지 확인"],
+  ["첫 화면", "Claude Code", "위임 로그 2번", "한 줄 소개, 강점 3개와 근거 숫자, 연락처는 이메일과 GitHub만"],
+  ["디자인 규칙", "Claude Code", "위임 로그 2번", "색 3개(글자, 바탕, 강조 파랑)와 Pretendard 하나, 나빠진 숫자도 같은 무게로 보여 주기"],
+  ["케이스 글 2개", "Claude Code + ANI:WHERE 레포 문서", "위임 로그 1번", "넣을 숫자와 뺄 숫자, '아직 측정하지 못한 것' 칸"],
+  ["넓은 화면·휴대폰 점검", "Claude Code + Playwright 스크린샷", "위임 로그 3번", "1440px과 390px에서 어색한 곳, 고칠 순서"],
+  ["사용자 테스트 정리", "Claude Code + 구글 시트(테스트 34명)", "위임 로그 6번", "관리자 화면과 같은 '정리' 탭으로 세기, '자기 보고'라고 밝히기"],
+  ["역량 매트릭스·최종 기획", "Claude Code + 채용 공고 5개", "위임 로그 4번", "⭕ / △ / ❌ 판정, 최종 프로젝트를 ANI:WHERE 업데이트로 정한 것과 업데이트 순서"],
+  ["시연 영상·목소리", "Playwright 녹화 + edge-tts(음성 합성)", "위임 로그 8번", "말할 내용(대본)과 순서, 목소리 고르기"],
+  ["배포", "GitHub Pages (gh-pages 브랜치)", "위임 로그 5번", "공개 저장소에 키나 토큰이 없는지 확인"],
 ];
 
 export type Fix = { what: string; found: string; fix: string };
 
-// 스크린샷 점검에서 실제로 찾은 것 (qa/ 폴더의 스크립트로 다시 찍을 수 있다)
+// 스크린샷 점검에서 실제로 찾은 것
 export const SCREEN_FIXES: Fix[] = [
   {
     what: "연락 상자 (1440px)",

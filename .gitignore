@@ -9,3 +9,14 @@ next-env.d.ts
 qa/shots/
 slides/preview/
 _workspace/
+
+# 레포에는 가이드 필수 항목만 올림 (아래는 로컬에만 둠)
+brand.md
+DESIGN.md
+CLAUDE.md
+prompts/
+qa/
+slides/
+docs/user-test/
+docs/역량매트릭스_김서안.md
+docs/최종기획_김서안.md

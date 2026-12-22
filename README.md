@@ -13,37 +13,17 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| `brand.md` | 한 줄 소개 2안과 고른 것, 저를 설명하는 단어 3개, 대표 역량 3개, 말투 |
-| `DESIGN.md` | 색 3개 · 글꼴 · 글자 크기 · 여백 · 하지 말 것 |
-| `CLAUDE.md` | AI가 이 저장소에서 매번 읽는 규칙 |
-| `docs/역량매트릭스_김서안.md` | 타겟 공고 5개 → 역량 5개 × 증거, ⭕ / △ / ❌ |
-| `docs/최종기획_김서안.md` | ❌ 칸을 채우는 최종 프로젝트(ANI:WHERE 업데이트) 1장 |
-| `docs/user-test/` | ANI:WHERE 2차 사용자 테스트 34명 정리와 익명 원자료(CSV) |
 | `docs/위임로그/김서안.md` | AI에게 맡긴 일 6칸 기록 (목표 · 프롬프트 · 결과 · 검증 · 수정 · 배운 점) |
-| `prompts/` | 사이트를 만들 때 쓴 프롬프트 |
-| `content/cases.ts` | 케이스 글 (숫자마다 원자료 위치) |
-| `qa/shots.py` | 넓은 화면 · 휴대폰 스크린샷 + 가로 넘침 · 깨진 그림 · 콘솔 오류 점검 |
-
-## AI 사용 지도
-
-| 부분 | 만든 도구 | 쓴 프롬프트 · 스킬 | 사람이 결정한 것 |
-| --- | --- | --- | --- |
-| 첫 화면 | Claude Code | `prompts/01_첫화면.md` | 한 줄 소개, 강점 3개와 근거 숫자, 연락처 범위 |
-| 디자인 규칙 | Claude Code | `DESIGN.md` | 색 3개, Pretendard, 나빠진 숫자도 같은 무게로 |
-| 케이스 글 | Claude Code + ANI:WHERE 레포 문서 | `prompts/02_케이스.md` | 넣을 숫자 · 뺄 숫자, '아직 측정하지 못한 것' |
-| 화면 점검 | Claude Code + Playwright 스크린샷 | `prompts/03_화면점검.md` · `qa/shots.py` | 고칠 곳 5가지와 순서 |
-| 사용자 테스트 정리 | Claude Code + 구글 시트(테스트 34명) | `prompts/05_설문정리.md` | 관리자 화면과 같은 '정리' 탭으로 세기, 구간값이라고 밝히기 |
-| 역량 매트릭스 · 최종 기획 | Claude Code + 채용 공고 5개 | `prompts/04_매트릭스.md` | ⭕ / △ / ❌ 판정, 최종 프로젝트와 업데이트 순서 |
-| 시연 영상 · 목소리 | Playwright 녹화 + edge-tts(음성 합성) | `qa/demo_video.py` | 대본, 장면 순서, 목소리 |
-| 배포 | Claude Code + GitHub Pages | `deploy.sh` | 공개 저장소, 키 · 개인정보 없음 확인 |
+| `docs/발표대본_김서안.md` | 3차 발표 영상 대본 |
+| `app/` · `content/` · `lib/` | 사이트 코드와 케이스 글 (숫자마다 원자료 위치) |
+| `deploy.sh` | GitHub Pages 배포 |
 
 AI가 틀린 것과 원자료와 맞지 않아 뺀 숫자는 사이트의 **'이 사이트를 만든 방법'**(`/process/`)과 위임 로그에 있습니다.
 
 ## 만든 방법
 
-- **Next.js**(App Router) → 정적 내보내기(= 서버 없이 HTML 파일만으로 열리게) → **GitHub Pages** 배포(= 인터넷 주소로 누구나 열 수 있게 올림). `npm run deploy`(`deploy.sh`)가 주소 앞부분을 붙여 다시 만들고 gh-pages 브랜치에 올립니다.
+- **Next.js**(App Router) → 정적 내보내기(= 서버 없이 HTML 파일만으로 열리게) → **GitHub Pages** 배포. `npm run deploy`(`deploy.sh`)가 주소 앞부분을 붙여 다시 만들고 gh-pages 브랜치에 올립니다.
 - 같은 코드가 **Vercel**에서도 돕니다. GitHub Pages 는 주소 뒤에 저장소 이름이 붙어서 `NEXT_PUBLIC_BASE_PATH=/seoan-portfolio` 로 맞추고, Vercel 에서는 비워 둡니다.
-- 글꼴은 Pretendard(무료) 하나, 색은 3개(`DESIGN.md`).
 
 ## 로컬에서 실행하기
 
@@ -51,8 +31,6 @@ AI가 틀린 것과 원자료와 맞지 않아 뺀 숫자는 사이트의 **'이
 npm install
 npm run dev                 # http://localhost:3000
 npx next build              # out/ 폴더에 정적 사이트
-pip install playwright && python -m playwright install chromium
-python qa/shots.py          # 1440px · 390px 스크린샷 + 점검 (qa/shots/)
 ```
 
 ## 안전

@@ -23,12 +23,12 @@ export default function Process() {
       <section className="part" style={{ paddingTop: 0 }}>
         <div className="part-h"><span className="n">01</span><h2>AI 사용 지도</h2></div>
         <p className="intro">
-          코드는 Claude Code가 썼습니다. 지킬 규칙은 저장소의 CLAUDE.md에 적어 AI가 매번 읽게 했고, 쓴 프롬프트는 prompts 폴더에 모아 뒀습니다.
+          코드는 Claude Code가 썼습니다. 지킬 규칙은 CLAUDE.md 파일에 적어 AI가 매번 읽게 했고, 맡긴 일과 쓴 프롬프트는 위임 로그에 남겼습니다.
         </p>
         <div className="table-wrap">
           <table className="table">
             <thead>
-              <tr><th>부분</th><th>만든 도구</th><th>쓴 프롬프트 · 파일</th><th>사람이 결정한 것</th></tr>
+              <tr><th>부분</th><th>만든 도구</th><th>기록</th><th>사람이 결정한 것</th></tr>
             </thead>
             <tbody>
               {AI_MAP.map(([a, b, c, d]) => (
@@ -70,7 +70,7 @@ export default function Process() {
       <section className="part">
         <div className="links">
           <a className="linkbox" href={REPO} target="_blank" rel="noopener noreferrer">
-            <div><b>GitHub 저장소</b><span>코드, README, DESIGN.md, 위임 로그</span></div>
+            <div><b>GitHub 저장소</b><span>코드, README, 위임 로그</span></div>
             <span className="arrow">↗</span>
           </a>
           <Link className="linkbox" href="/#projects">

@@ -267,7 +267,7 @@ export const CASES: Case[] = [
         before: "409.4초",
         after: "138.4초",
         note: "A는 평소 방법(SNS, 커뮤니티, 검색)으로 걸리던 시간을 참가자가 구간으로 고른 값(34명), B는 ANI:WHERE로 '이번 주말 서울 팝업 찾기'를 해낸 32명의 평균입니다. 271초 줄었지만 목표(평균 60초 이하)에는 못 미쳤습니다.",
-        source: "구글 시트 '정리' 탭 → docs/user-test/survey_2차_익명.csv",
+        source: "구글 시트 '정리' 탭 (2차 34명 · 136줄)",
         tone: "up",
       },
       {
