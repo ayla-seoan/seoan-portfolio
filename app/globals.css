@@ -103,19 +103,6 @@ a.card:hover .thumb img { transform: scale(1.03); }
 .card.locked .thumb { display: flex; align-items: center; justify-content: center; background: transparent; border-bottom: 1px dashed var(--line); }
 .card.locked .thumb b { font-size: 15px; font-weight: 700; color: var(--ink-3); border: 1px dashed var(--line); border-radius: 999px; padding: 6px 14px; background: var(--bg); }
 
-/* ---------- 경력 ---------- */
-.career { display: grid; gap: 16px; margin-top: 40px; }
-.job { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-md); }
-.job .when { font-size: 14px; color: var(--ink-3); font-weight: 600; }
-.job .co { font-size: 20px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
-.job .pos { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
-.job h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
-.job p { font-size: 15px; color: var(--ink-2); margin-top: 6px; }
-.result { margin-top: 14px; background: var(--accent-soft); border-radius: var(--r-sm); padding: 12px 16px; font-size: 15px; }
-.result b.k { color: var(--accent); font-weight: 800; margin-right: 10px; font-size: 13px; letter-spacing: 0.04em; }
-.result strong { font-weight: 800; }
-.prev { margin-top: 8px; font-size: 15px; color: var(--ink-2); padding: 20px 28px; background: var(--surface); border-radius: var(--r-md); }
-.prev b { color: var(--ink); }
 .more { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
 /* ---------- 소개 ---------- */

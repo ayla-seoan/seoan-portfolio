@@ -16,7 +16,7 @@ export type Fix = { what: string; found: string; fix: string };
 export const SCREEN_FIXES: Fix[] = [
   {
     what: "연락 상자 (1440px)",
-    found: "이메일, GitHub, 노션 링크가 두 칸으로 갈라지면서 이메일 주소가 좁은 칸에 끼었습니다. 케이스 페이지의 링크 묶음과 같은 이름(.links)을 쓴 탓에 '두 칸' 규칙이 연락 상자에도 걸린 것이었습니다.",
+    found: "연락 상자의 링크가 두 칸으로 갈라지면서 이메일 주소가 좁은 칸에 끼었습니다. 케이스 페이지의 링크 묶음과 같은 이름(.links)을 쓴 탓에 '두 칸' 규칙이 연락 상자에도 걸린 것이었습니다.",
     fix: "연락 상자에는 따로 이름(.contact-links)을 붙여 한 줄에 하나씩 보이게 했습니다.",
   },
   {
